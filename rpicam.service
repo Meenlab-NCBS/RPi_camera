@@ -1,0 +1,13 @@
+[Unit]
+Description=Raspberry Pi camera recorder
+After=multi-user.target
+
+[Service]
+Type=simple
+User=vtrpicam1
+ExecStart=/home/vtrpicam1/rpicam_bash.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

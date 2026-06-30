@@ -30,7 +30,7 @@ for ((i=1; i<=RUNS; i++)); do
     echo 1 > /sys/class/gpio/gpio$GPIO_PIN/value
 
     # start recorder
-    python3 "$PYTHON_SCRIPT" &
+    sudo python3 "$PYTHON_SCRIPT" &
     PID=$!
 
     # wait for recording window
