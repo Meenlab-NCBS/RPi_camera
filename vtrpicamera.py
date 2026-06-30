@@ -11,11 +11,11 @@ video_config = picam2.create_video_configuration(
 )
 picam2.configure(video_config)
 
-encoder = H264Encoder(bitrate=5_000_000)  # 5 Mbps
+encoder = H264Encoder(bitrate=32_000_000)  # 32Mbps/4MBps
 output = FileOutput("test.h264")
 
 picam2.start_recording(encoder, output)
 
-time.sleep(10)  # record for 10 seconds
+time.sleep(3600)  # record for 10 seconds
 
 picam2.stop_recording()
