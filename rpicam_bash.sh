@@ -1,7 +1,7 @@
 #!/bin/bash
 
-PYTHON_SCRIPT="/home/vtrpicam2/vtrpicamera_vid.py"
-GPIO_PIN=17          # BCM numbering
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PYTHON_SCRIPT="$SCRIPT_DIR/vtrpicamera_vid_hq_camera.py"
 RECORD_TIME=600      # 10 minutes
 PAUSE_TIME=60        # 1 minute
 
@@ -12,22 +12,26 @@ wait_for_camera() {
     done
 }
 
-# ---- GPIO setup ----
-echo $GPIO_PIN > /sys/class/gpio/export 2>/dev/null
-echo out > /sys/class/gpio/gpio$GPIO_PIN/direction
-echo 0 > /sys/class/gpio/gpio$GPIO_PIN/value
-
 # ---- Block until camera appears ----
 wait_for_camera
 
+
+# ---- detect camera type ----
+CAMERA=$(rpicam-hello --list-cameras | awk -F':' '/^[0-9]+ :/ {print $2}' | awk '{print $1}')
+
+if [ "$CAMERA" = "imx477" ]; then
+    PYTHON_SCRIPT="$SCRIPT_DIR/vtrpicamera_vid_hq_camera.py"
+elif [ "$CAMERA" = "imx708" ] || [ "$CAMERA" = "imx219" ]; then
+    PYTHON_SCRIPT="$SCRIPT_DIR/vtrpicamera_vid_noIR_camera.py"
+else
+    echo "Unknown camera: $CAMERA"
+    exit 1
+fi
+
 # ---- Main loop ----
 RUNS=2
-# while true; do
-for ((i=1; i<=RUNS; i++)); do
+while true; d
     echo "$(date) Recording started"
-
-    # GPIO ON
-    echo 1 > /sys/class/gpio/gpio$GPIO_PIN/value
 
     # start recorder
     sudo python3 "$PYTHON_SCRIPT" &
@@ -40,8 +44,6 @@ for ((i=1; i<=RUNS; i++)); do
     kill $PID
     wait $PID 2>/dev/null
 
-    # GPIO OFF
-    echo 0 > /sys/class/gpio/gpio$GPIO_PIN/value
     echo "$(date) Recording stopped"
 
     # pause

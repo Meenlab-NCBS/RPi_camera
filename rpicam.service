@@ -4,8 +4,8 @@ After=multi-user.target
 
 [Service]
 Type=simple
-User=vtrpicam1
-ExecStart=/home/vtrpicam1/rpicam_bash.sh
+User=root
+ExecStart=/opt/rpicam/rpicam_bash.sh
 Restart=always
 RestartSec=5
 

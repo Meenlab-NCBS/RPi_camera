@@ -1,0 +1,11 @@
+[Unit]
+Description=Synchronize system time over HTTP
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rpicam/time.sh
+
+[Install]
+WantedBy=multi-user.target

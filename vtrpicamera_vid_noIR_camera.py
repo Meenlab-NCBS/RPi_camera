@@ -8,6 +8,8 @@ import sys
 import signal
 from datetime import datetime
 import os
+import psutil
+from pathlib import Path
 
 TRIGGER = "/sys/class/leds/ACT/trigger"
 BRIGHTNESS = "/sys/class/leds/ACT/brightness"
@@ -66,11 +68,16 @@ encoder = H264Encoder(
     qp = 25             # low value means high quality, important lever
 )
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-destination = r"/media/vtrpicam2/vtrpiext"
-if os.path.exists(destination):
-    pass
-else:
-    destination = r"/home/vtrpicam2"
+
+usb_drives = [
+    Path(p.mountpoint)
+    for p in psutil.disk_partitions()
+    if p.mountpoint.startswith("/media/")
+]
+destination = usb_drives[0]
+if not destination.is_dir():
+    destination = Path.cwd()
+print(destination)
 filename = os.path.join(destination,f"{ts}_video.h264")
 output = FileOutput(filename)
 
