@@ -21,8 +21,10 @@ CAMERA=$(rpicam-hello --list-cameras | awk -F':' '/^[0-9]+ :/ {print $2}' | awk 
 
 if [ "$CAMERA" = "imx477" ]; then
     PYTHON_SCRIPT="$SCRIPT_DIR/vtrpicamera_vid_hq_camera.py"
-elif [ "$CAMERA" = "imx708" ] || [ "$CAMERA" = "imx219" ]; then
+elif [ "$CAMERA" = "imx708_noir" ]; then
     PYTHON_SCRIPT="$SCRIPT_DIR/vtrpicamera_vid_noIR_camera.py"
+elif [ "$CAMERA" = "imx219" ]; then
+    PYTHON_SCRIPT="$SCRIPT_DIR/vtrpicamera_vid_noIR_camera2.py"
 else
     echo "Unknown camera: $CAMERA"
     exit 1

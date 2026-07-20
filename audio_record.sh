@@ -4,6 +4,7 @@ DEVICE="plughw:${CARD},0"      # Change to your microphone device
 OUTDIR="/opt/audio/recordings"
 
 mkdir -p "$OUTDIR"
+FILENAME="$OUTDIR/hydro_$(date +%Y%m%d_%H%M%S).flac"
 
 while true; do
     # Check if the device exists
@@ -14,7 +15,7 @@ while true; do
             -c 1 \
             -r 48000 \
             -b 24 \
-            "$OUTDIR/hydro_%Y%m%d_%H%M%S.wav" \
+            "$FILENAME" \
             trim 0 300 : newfile : restart
 
         echo "$(date): sox exited. Restarting in 5 seconds..."

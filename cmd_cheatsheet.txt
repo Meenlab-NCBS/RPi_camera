@@ -1,0 +1,17 @@
+scp D:\RPi_camera\vtrpicamera_vid.py vtrpicam1@172.16.235.95:/home/vtrpicam1/ # from laptop to rpi
+scp vtrpicam2@172.16.236.85:/home/vtrpicam2/<filename> C:\Users\satap\Documents # from rpi to laptop
+
+rpicam-vid -t 0 --inline --listen -o tcp://0.0.0.0:8888 # for displaying camera output to my laptop
+ffplay tcp://172.16.236.85:8888 # to see the video stream on my laptop
+
+ffmpeg -i video_fish.h264 -t 30 -vf "transpose=1,eq=brightness=0.3:contrast=1.5" -c:a copy video_fish_snippet2.mp4 #for rotating and fixing videos
+
+https://meet.google.com/ndk-fsnx-wvp
+
+arp -a # to get a list of ip-addresses and mac addresses
+# rpi mac address: 88-A2-9E-20-88-4C
+
+
+
+# sound recording
+sox -t waveaudio "Mikrofonarray" -c 1 -r 48000 -b 24 hydro_%Y%m%d_%H%M%S.wav trim 0 60 : newfile : restart
