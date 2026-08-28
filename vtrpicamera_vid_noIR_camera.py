@@ -45,7 +45,7 @@ video_config = picam2.create_video_configuration(
         "bit_depth": 10
     },
     main={
-        "size": (1152, 648),    # ISP downscale
+        "size": (1920, 1080),    # ISP downscale
         "format": "YUV420"
     },
     buffer_count=4,
@@ -53,9 +53,7 @@ video_config = picam2.create_video_configuration(
         "FrameRate": 30,
         "AeEnable": True,
         "AwbEnable": True,
-        "AfMode": controls.AfModeEnum.Continuous,
-        "ExposureTime": 30000,   # adjust to lighting
-        "AnalogueGain": 2.5
+        "AfMode": controls.AfModeEnum.Continuous
     }
 )
 
@@ -74,13 +72,16 @@ usb_drives = [
     for p in psutil.disk_partitions()
     if p.mountpoint.startswith("/media/")
 ]
-destination = usb_drives[0]
+try:
+    destination = usb_drives[0]
+except:
+    destination = Path.cwd()
+
 if not destination.is_dir():
     destination = Path.cwd()
 print(destination)
 filename = os.path.join(destination,f"{ts}_video.h264")
 output = FileOutput(filename)
-
 
 try:
     picam2.start_recording(encoder, output)

@@ -43,16 +43,14 @@ video_config = picam2.create_video_configuration(
         "bit_depth": 12
     },
     main={
-        "size": (1014, 760),    # ISP downscale
+        "size": (1440, 1080),    # ISP downscale
         "format": "YUV420"
     },
     buffer_count=4,
     controls={
         "FrameRate": 30,
         "AeEnable": True,
-        "AwbEnable": True,
-        "ExposureTime": 30000,   # adjust to lighting
-        "AnalogueGain": 3.5
+        "AwbEnable": True
     }
 )
 
@@ -71,7 +69,11 @@ usb_drives = [
     for p in psutil.disk_partitions()
     if p.mountpoint.startswith("/media/")
 ]
-destination = usb_drives[0]
+try:
+    destination = usb_drives[0]
+except:
+    destination = Path.cwd()
+
 if not destination.is_dir():
     destination = Path.cwd()
 print(destination)
